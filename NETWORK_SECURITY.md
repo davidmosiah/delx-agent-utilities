@@ -13,7 +13,7 @@ insecure client. Mixed public/private DNS responses are rejected as a whole.
 - HTTP requests now use direct HTTP/1.1 connections. Nonempty `HTTP_PROXY` for
   HTTP, `HTTPS_PROXY` for HTTPS, or `ALL_PROXY` for either scheme (including
   lowercase variants) cause a clear fail-closed error before DNS or connection.
-  Empty values do not configure a proxy. `NO_PROXY` alone has no effect; it does
+  Empty values do not configure a proxy. Whitespace-only values are nonempty and block the request. `NO_PROXY` alone has no effect; it does
   not override a configured proxy because bypass rules are not implemented.
   Proxy values/credentials are never included in this diagnostic. This is NOT a
   drop-in transport for proxy-required environments. A future explicit proxy

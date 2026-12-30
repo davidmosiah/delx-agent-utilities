@@ -91,7 +91,7 @@ class OfflineHTTPTests(unittest.TestCase):
 
     def test_hostname_host_header_path_and_no_proxy(self):
         sockets,_ = self.fixture([wire(b'hello')], lambda host,port,*args: [answer('8.8.8.8',port)])
-        with patch.dict(os.environ,{'HTTP_PROXY':'','http_proxy':' ', 'ALL_PROXY':'', 'NO_PROXY':'*'}):
+        with patch.dict(os.environ,{'HTTP_PROXY':'','http_proxy':'', 'ALL_PROXY':'', 'NO_PROXY':'*'}):
             status,body,headers,reason=http._request_public_http('http://example.test:8080/é?q=✓',timeout=1,method='GET')
         self.assertEqual((status,body,reason),(200,b'hello','OK'))
         self.assertEqual(sockets[0].address,('8.8.8.8',8080))
@@ -99,6 +99,17 @@ class OfflineHTTPTests(unittest.TestCase):
         self.assertIn(b'GET /%C3%A9?q=%E2%9C%93 HTTP/1.1',sockets[0].sent)
         self.assertIn(b'Accept-Encoding: identity',sockets[0].sent)
         self.assertTrue(sockets[0].closed)
+
+    def test_nonempty_whitespace_proxy_blocks_before_dns(self):
+        for scheme, key in [('http', 'http_proxy'), ('https', 'HTTPS_PROXY'),
+                            ('http', 'ALL_PROXY'), ('https', 'all_proxy')]:
+            with self.subTest(scheme=scheme, key=key), patch.dict(
+                os.environ, {key: ' ', 'NO_PROXY': '*'}
+            ), patch.object(public.socket, 'getaddrinfo') as dns, patch.object(public.socket, 'socket') as factory:
+                with self.assertRaisesRegex(ValueError, 'configured proxy'):
+                    http._request_public_http(scheme+'://public.test/', timeout=1, method='GET')
+                dns.assert_not_called()
+                factory.assert_not_called()
 
     def test_proxy_configuration_fails_closed_without_disclosing_credentials(self):
         for scheme, keys in [('http', ['HTTP_PROXY','http_proxy','ALL_PROXY','all_proxy']),

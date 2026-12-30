@@ -48,7 +48,7 @@ def _request_public_http(url: str, *, timeout: float, method: str,
     proxy_keys = ('ALL_PROXY', 'all_proxy',
                   'HTTPS_PROXY', 'https_proxy') if parsed.scheme == 'https' else (
                   'ALL_PROXY', 'all_proxy', 'HTTP_PROXY', 'http_proxy')
-    if any(os.environ.get(key, '').strip() for key in proxy_keys):
+    if any(os.environ.get(key, '') for key in proxy_keys):
         # Never interpolate values: proxy URLs may contain credentials.
         raise ValueError('blocked: configured proxy is unsupported by the pinned direct HTTP transport')
     if parsed.username is not None or parsed.password is not None:
