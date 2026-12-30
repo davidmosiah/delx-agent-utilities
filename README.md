@@ -38,6 +38,10 @@ This package was extracted from the Delx Protocol MCP server so any AI builder c
 
 Not shipped. The Python FastMCP extra is **stdio-only**. Adding Streamable HTTP would need extra Starlette `/health` wiring beyond a one-flag opt-in, so it stays documented-skip (same for `google-ads-intent-mcp`). The tools themselves are already request-stateless.
 
+## Explore the MCP tools
+
+Compare the URL, document and structured data tools on [Glama](https://glama.ai/mcp/servers/davidmosiah/delx-agent-utilities) or [PulseMCP](https://www.pulsemcp.com/servers/delx-agent-utilities). Use public examples when trying network tools.
+
 ## Install
 
 ```bash
