@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 - Candidate
+## 0.2.0 - 2026-12-30
 
 - Pin validated public DNS destinations for HTTP hops and TLS probes, validate redirects, and require TLS 1.2 or newer.
 - Restore patched MCP 1.x compatibility and align the runtime version.
